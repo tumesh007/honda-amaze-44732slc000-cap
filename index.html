@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honda Amaze Wheel Center Cap (44732-SLC-000) — PETG CAD Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">H</div>
+        <div>
+          <h1>Honda Amaze Center Cap (OEM 44732-SLC-000)</h1>
+          <div class="sub">14" Steel Wheel • Bambu Lab A1 Mini • Black PETG Recessed-Root Flex Architecture</div>
+        </div>
+      </div>
+      <div class="nav-pills">
+        <span class="pill ok">4/4 STLs Watertight Manifold</span>
+        <span class="pill">Bore: 56.5 mm</span>
+        <span class="pill">Flex Length: 13.6 mm</span>
+        <a class="pill" href="https://github.com/tumesh007/honda-amaze-44732slc000-cap" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>Interactive 3D STL Inspector</h2>
+          <div class="stl-tabs" id="stl-tabs"></div>
+        </div>
+        <div id="viewer-wrap">
+          <canvas id="viewer-canvas"></canvas>
+          <div class="viewer-overlay" id="viewer-overlay">Initializing WebGL...</div>
+          <div class="viewer-status" id="viewer-status">Loading STL mesh...</div>
+        </div>
+        <div class="toolbar">
+          <div class="ctrl-group">
+            <label><input type="checkbox" id="toggle-bed" checked /> A1 Mini Bed (180×180 mm)</label>
+            <label><input type="checkbox" id="toggle-wire" /> Wireframe</label>
+            <label>
+              Finish
+              <select id="material-select">
+                <option value="petg_black">Black PETG</option>
+                <option value="silver_paint">Silver Painted</option>
+                <option value="cad_gold">CAD Gold</option>
+              </select>
+            </label>
+            <label><input type="checkbox" id="toggle-clip" /> X-Section</label>
+            <input type="range" id="clip-range" min="-30" max="30" step="0.5" value="0" disabled style="width:95px" />
+          </div>
+          <a class="btn primary" id="download-stl" href="out/01_fit_test_ring_flat.stl" download>Download STL</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Real-World Iteration Configurator</h2>
+        </div>
+        <div class="card-body">
+          <div class="param-row">
+            <div class="param-label">
+              <code>steel_collar_rise</code>
+              <span class="param-val" id="val-rise">4.50 mm</span>
+            </div>
+            <input type="range" id="inp-rise" min="0" max="8" step="0.1" value="4.5" />
+            <div class="param-hint">Measure on empty steel wheel; keeps total height from wheel body at 21.6 mm.</div>
+          </div>
+
+          <div class="param-row">
+            <div class="param-label">
+              <code>fit_offset</code>
+              <span class="param-val" id="val-fit">0.00 mm</span>
+            </div>
+            <input type="range" id="inp-fit" min="-0.60" max="0.60" step="0.05" value="0.0" />
+            <div class="param-hint">Tune in ±0.15 mm steps after hand-testing <code>01_fit_test_ring_flat.stl</code>.</div>
+          </div>
+
+          <div class="param-row">
+            <div class="param-label">
+              <code>leg_radial_relief_gap</code>
+              <span class="param-val" id="val-gap">0.65 mm</span>
+            </div>
+            <input type="range" id="inp-gap" min="0.60" max="1.00" step="0.05" value="0.65" />
+            <div class="param-hint">Floor locked at ≥0.60 mm for 0.4 mm nozzle PETG clearance.</div>
+          </div>
+
+          <div class="ctrl-group" style="margin-bottom: 12px;">
+            <label>
+              Logo
+              <select id="inp-logo">
+                <option value="embossed" selected>embossed (OEM 30°)</option>
+                <option value="recessed">recessed (flat Z=0)</option>
+                <option value="none">none</option>
+              </select>
+            </label>
+            <label><input type="checkbox" id="inp-wire" checked /> Anti-creep wire groove</label>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="k">Exposed Dome Height</div>
+              <div class="v" id="kpi-exposed">17.10 mm</div>
+            </div>
+            <div class="kpi">
+              <div class="k">CV Nut Clearance</div>
+              <div class="v" id="kpi-axle">17.60 mm</div>
+            </div>
+            <div class="kpi">
+              <div class="k">Leg Outer Dia</div>
+              <div class="v" id="kpi-leg-od">56.50 mm</div>
+            </div>
+            <div class="kpi">
+              <div class="k">Retention Bump Peak</div>
+              <div class="v" id="kpi-bump-od">57.20 mm</div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.8rem; color:var(--muted);"><code>params.scad</code> block</span>
+            <button class="btn" id="copy-params" type="button">Copy params</button>
+          </div>
+          <div class="code-box" id="out-params"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+            <span style="font-size:0.8rem; color:var(--muted);">Direct OpenSCAD CLI export</span>
+            <button class="btn" id="copy-cli" type="button">Copy CLI</button>
+          </div>
+          <div class="code-box" id="out-cli"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>OpenSCAD Orthographic &amp; Cross-Section Verification Renders</h2>
+        <span style="font-size:0.8rem; color:var(--muted);">Click any render to zoom • 1200×900 Ortho</span>
+      </div>
+      <div class="card-body">
+        <div class="gallery-grid">
+          <div class="render-card">
+            <img src="renders/01_front_iso.png" alt="Front Isometric View" />
+            <div class="cap">
+              <h3>1. Front Isometric (Embossed)</h3>
+              <p>Official Honda emblem cleanly merged into dome inside 42.9 mm groove; 45° crown bevel.</p>
+            </div>
+          </div>
+          <div class="render-card">
+            <img src="renders/02_rear_iso.png" alt="Rear Isometric View" />
+            <div class="cap">
+              <h3>2. Rear Isometric (6 Flex Legs)</h3>
+              <p>6 recessed-root cantilever legs (13.6 mm active beam), 0.65 mm gap, and internal wire-ring groove.</p>
+            </div>
+          </div>
+          <div class="render-card">
+            <img src="renders/03_cross_section_hub.png" alt="Half Cross-Section with Ghost Hub" />
+            <div class="cap">
+              <h3>3. Cross-Section + Ghost Hub</h3>
+              <p>Proves 8.8 mm legs clear 9.8 mm hub backing by 1.0 mm, 0.65 mm gap stays open, and dome clears CV nut.</p>
+            </div>
+          </div>
+          <div class="render-card">
+            <img src="renders/04_fit_test_ring.png" alt="Fit Test Ring" />
+            <div class="cap">
+              <h3>4. 10-Min Bore Fit-Test Ring</h3>
+              <p>Flat Z=0 print orientation, zero supports, identical 6-leg spring profile for rapid bore tuning.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <div class="card-head"><h2>Verified Caliper &amp; Mesh Specs</h2></div>
+        <div class="card-body">
+          <table>
+            <thead>
+              <tr><th>Parameter</th><th>Value</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Wheel Bore ID</td><td class="num">56.5 mm</td><td>0.0 mm ovality (0° &amp; 90°)</td></tr>
+              <tr><td>Steel Collar OD</td><td class="num">61.5 mm</td><td>Rolled seating flare</td></tr>
+              <tr><td>Bore Depth to Hub</td><td class="num">9.8 mm</td><td>Legs 8.8 mm (1.0 mm rust margin)</td></tr>
+              <tr><td>CV Axle Recess</td><td class="num">3.7 mm</td><td>Cleared cleanly by hollow dome</td></tr>
+              <tr><td>Cap Base / Shoulder</td><td class="num">59.1 / 57.2 mm</td><td>45° crown bevel + 42.9 mm ring</td></tr>
+              <tr><td>Total Wheel-Body Height</td><td class="num">21.6 mm</td><td>17.1 mm exposed @ 4.5 mm rise</td></tr>
+              <tr><td>Recessed Flex Beam</td><td class="num">13.6 mm</td><td>4.8 mm internal root + 0.65 mm gap</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Bambu Lab A1 Mini PETG &amp; Finishing Protocol</h2></div>
+        <div class="card-body">
+          <ul class="clean">
+            <li><strong>Step 1 — Fit Test:</strong> Print <code>01_fit_test_ring_flat.stl</code> (~10 min). Scrub rust from the 56.5 mm steel bore and tune <code>fit_offset</code> (±0.15 mm) for firm thumb press with zero wobble.</li>
+            <li><strong>Step 2 — Slicer Settings (Black PETG):</strong> <code>0.16 mm</code> layer height, <code>4</code> wall loops (solid flex legs), <code>245–250 °C</code> nozzle / <code>75 °C</code> bed, outer wall speed ≤ <code>60 mm/s</code>.</li>
+            <li><strong>Step 3 — Supports:</strong> For <code>02_amaze_cap_embossed_30deg.stl</code>, use Bambu Studio Auto-Orient/Drop to Bed, Tree (Auto) <em>Build Plate Only</em>, and <code>5 mm</code> outer brim.</li>
+            <li><strong>Step 4 — Painting &amp; Heat-Creep Insurance:</strong> Wet-sand dome (400–600 grit), <strong>mask all 8.8 mm flex legs</strong> before priming/silver paint, and add two pea-sized dabs of high-temp RTV silicone (or 1.5 mm SS wire ring in the groove).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <div>
+      <img id="lb-img" alt="Zoomed Render" />
+      <div class="lb-cap" id="lb-cap"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "vehicle": "Honda Amaze (14-inch Steel Wheel)",
+  "oem_part_number": "44732-SLC-000",
+  "wheel_position": "Front (CV axle nut visible)",
+  "measured_by": "Shivansh Kakkar",
+  "printer": "Bambu Lab A1 Mini (180x180mm)",
+  "material": "Black PETG (post-processed with silver spray paint)",
+  "measurements_mm": {
+    "D_bore_0": 56.5,
+    "D_bore_90": 56.5,
+    "D_bore_flare_collar_od": 61.5,
+    "T_lip_depth_to_hub": 9.8,
+    "H_hub_clear_axle": 3.7,
+    "D_cap_base": 59.1,
+    "D_cap_shoulder": 57.2,
+    "D_cap_face_ring": 42.9,
+    "H_cap_outer_from_wheel_body": 21.6,
+    "estimated_steel_collar_rise": 4.5,
+    "derived_cap_exposed_height": 17.1
+  },
+  "petg_retention_design": {
+    "architecture": "Recessed-root 6-leg cantilever flex sleeve",
+    "active_spring_length_mm": 13.6,
+    "leg_insert_depth_mm": 8.8,
+    "leg_recessed_root_h_mm": 4.8,
+    "radial_relief_gap_mm": 0.65,
+    "bump_protrusion_mm": 0.35,
+    "bump_depth_mm": 6.2,
+    "internal_wire_ring_groove": true
+  }
+}
